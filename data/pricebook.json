@@ -1,0 +1,458 @@
+[
+  {
+    "category": "Labor / Allowance",
+    "key": "demo_full",
+    "item": "Full gut demolition",
+    "unit": "allowance",
+    "cost": 2000,
+    "notes": ""
+  },
+  {
+    "category": "Labor / Allowance",
+    "key": "demo_partial",
+    "item": "Partial demolition",
+    "unit": "allowance",
+    "cost": 900,
+    "notes": ""
+  },
+  {
+    "category": "Labor / Allowance",
+    "key": "frame_base",
+    "item": "General framing / blocking",
+    "unit": "allowance",
+    "cost": 650,
+    "notes": ""
+  },
+  {
+    "category": "Labor / Allowance",
+    "key": "frame_move_wall",
+    "item": "Move wall",
+    "unit": "allowance",
+    "cost": 850,
+    "notes": ""
+  },
+  {
+    "category": "Labor / Allowance",
+    "key": "frame_knee_wall",
+    "item": "Knee wall",
+    "unit": "allowance",
+    "cost": 500,
+    "notes": ""
+  },
+  {
+    "category": "Labor / Allowance",
+    "key": "frame_pocket_door",
+    "item": "Pocket door",
+    "unit": "allowance",
+    "cost": 1200,
+    "notes": ""
+  },
+  {
+    "category": "Plumbing",
+    "key": "plumb_shower",
+    "item": "Shower supply / valve",
+    "unit": "allowance",
+    "cost": 550,
+    "notes": ""
+  },
+  {
+    "category": "Plumbing",
+    "key": "plumb_vanity",
+    "item": "Vanity supply",
+    "unit": "allowance",
+    "cost": 300,
+    "notes": ""
+  },
+  {
+    "category": "Plumbing",
+    "key": "plumb_toilet",
+    "item": "Toilet supply",
+    "unit": "allowance",
+    "cost": 250,
+    "notes": ""
+  },
+  {
+    "category": "Plumbing",
+    "key": "plumb_shutoffs",
+    "item": "New shutoffs",
+    "unit": "allowance",
+    "cost": 200,
+    "notes": ""
+  },
+  {
+    "category": "Plumbing",
+    "key": "plumb_move_shower",
+    "item": "Move shower drain",
+    "unit": "allowance",
+    "cost": 600,
+    "notes": ""
+  },
+  {
+    "category": "Plumbing",
+    "key": "plumb_move_vanity",
+    "item": "Move vanity drain",
+    "unit": "allowance",
+    "cost": 450,
+    "notes": ""
+  },
+  {
+    "category": "Plumbing",
+    "key": "plumb_move_toilet",
+    "item": "Move toilet drain",
+    "unit": "allowance",
+    "cost": 900,
+    "notes": ""
+  },
+  {
+    "category": "Electrical",
+    "key": "elec_radiant",
+    "item": "Radiant floor heat electrical",
+    "unit": "allowance",
+    "cost": 700,
+    "notes": ""
+  },
+  {
+    "category": "Electrical",
+    "key": "elec_bidet",
+    "item": "Bidet outlet",
+    "unit": "allowance",
+    "cost": 300,
+    "notes": ""
+  },
+  {
+    "category": "Electrical",
+    "key": "elec_fan",
+    "item": "Bath fan wiring",
+    "unit": "allowance",
+    "cost": 250,
+    "notes": ""
+  },
+  {
+    "category": "Electrical",
+    "key": "elec_light",
+    "item": "Vanity lighting",
+    "unit": "allowance",
+    "cost": 300,
+    "notes": ""
+  },
+  {
+    "category": "Electrical",
+    "key": "elec_gfci",
+    "item": "GFCI / receptacles",
+    "unit": "allowance",
+    "cost": 275,
+    "notes": ""
+  },
+  {
+    "category": "Electrical",
+    "key": "elec_switch",
+    "item": "Switch relocation",
+    "unit": "allowance",
+    "cost": 250,
+    "notes": ""
+  },
+  {
+    "category": "Electrical",
+    "key": "elec_circuit",
+    "item": "Dedicated circuit",
+    "unit": "allowance",
+    "cost": 500,
+    "notes": ""
+  },
+  {
+    "category": "HVAC",
+    "key": "hvac_allowance",
+    "item": "Ventilation / ductwork",
+    "unit": "allowance",
+    "cost": 700,
+    "notes": ""
+  },
+  {
+    "category": "Shower",
+    "key": "shower_fiberglass_pan",
+    "item": "Fiberglass shower pan install",
+    "unit": "allowance",
+    "cost": 700,
+    "notes": ""
+  },
+  {
+    "category": "Shower",
+    "key": "shower_custom_pan",
+    "item": "Custom tile pan install",
+    "unit": "allowance",
+    "cost": 2200,
+    "notes": ""
+  },
+  {
+    "category": "Shower",
+    "key": "shower_curbless",
+    "item": "Curbless shower allowance",
+    "unit": "allowance",
+    "cost": 3200,
+    "notes": ""
+  },
+  {
+    "category": "Shower",
+    "key": "shower_kerdi_board",
+    "item": "Kerdi Board installation",
+    "unit": "allowance",
+    "cost": 1300,
+    "notes": ""
+  },
+  {
+    "category": "Shower",
+    "key": "shower_kerdi_sheet",
+    "item": "Kerdi sheet installation",
+    "unit": "allowance",
+    "cost": 1200,
+    "notes": ""
+  },
+  {
+    "category": "Tile",
+    "key": "tile_wall_labor",
+    "item": "Shower wall tile labor",
+    "unit": "allowance",
+    "cost": 3800,
+    "notes": ""
+  },
+  {
+    "category": "Tile",
+    "key": "tile_large_format",
+    "item": "Large-format wall handling",
+    "unit": "allowance",
+    "cost": 900,
+    "notes": ""
+  },
+  {
+    "category": "Tile",
+    "key": "tile_herringbone",
+    "item": "Herringbone complexity",
+    "unit": "allowance",
+    "cost": 1200,
+    "notes": ""
+  },
+  {
+    "category": "Shower",
+    "key": "niche_each",
+    "item": "Niche installation",
+    "unit": "each",
+    "cost": 450,
+    "notes": ""
+  },
+  {
+    "category": "Shower",
+    "key": "shelf_each",
+    "item": "Shelf installation",
+    "unit": "each",
+    "cost": 175,
+    "notes": ""
+  },
+  {
+    "category": "Shower",
+    "key": "bench_allowance",
+    "item": "Bench / structural support",
+    "unit": "allowance",
+    "cost": 650,
+    "notes": ""
+  },
+  {
+    "category": "Flooring",
+    "key": "floor_tile_labor_sqft",
+    "item": "Bathroom tile floor labor",
+    "unit": "sq ft",
+    "cost": 18,
+    "notes": ""
+  },
+  {
+    "category": "Flooring",
+    "key": "floor_lvp_labor_sqft",
+    "item": "LVP installation labor",
+    "unit": "sq ft",
+    "cost": 8,
+    "notes": ""
+  },
+  {
+    "category": "Flooring",
+    "key": "subfloor_repair_sqft",
+    "item": "Known subfloor repair",
+    "unit": "sq ft",
+    "cost": 20,
+    "notes": ""
+  },
+  {
+    "category": "Toilet",
+    "key": "upflush_allowance",
+    "item": "Upflush / pump system",
+    "unit": "allowance",
+    "cost": 2500,
+    "notes": ""
+  },
+  {
+    "category": "Accessories",
+    "key": "accessory_each",
+    "item": "Accessory installation",
+    "unit": "each",
+    "cost": 85,
+    "notes": ""
+  },
+  {
+    "category": "Closeout",
+    "key": "finish_cleanup",
+    "item": "Finish / punch / cleanup",
+    "unit": "allowance",
+    "cost": 800,
+    "notes": ""
+  },
+  {
+    "category": "Materials",
+    "key": "mat_2x4",
+    "item": "2x4 framing lumber",
+    "unit": "each",
+    "cost": 5.75,
+    "notes": ""
+  },
+  {
+    "category": "Materials",
+    "key": "mat_rockwool",
+    "item": "Rockwool insulation",
+    "unit": "bag",
+    "cost": 78,
+    "notes": ""
+  },
+  {
+    "category": "Materials",
+    "key": "mat_drywall",
+    "item": "Moisture-resistant drywall 4x8",
+    "unit": "sheet",
+    "cost": 22,
+    "notes": ""
+  },
+  {
+    "category": "Materials",
+    "key": "mat_kerdi_board",
+    "item": "Kerdi Board 1/2 in 4x8",
+    "unit": "sheet",
+    "cost": 130,
+    "notes": ""
+  },
+  {
+    "category": "Materials",
+    "key": "mat_kerdi_band",
+    "item": "Kerdi-Band roll",
+    "unit": "roll",
+    "cost": 42,
+    "notes": ""
+  },
+  {
+    "category": "Materials",
+    "key": "mat_kerdi_fasteners",
+    "item": "Kerdi fasteners / washers",
+    "unit": "box",
+    "cost": 38,
+    "notes": ""
+  },
+  {
+    "category": "Materials",
+    "key": "mat_thinset",
+    "item": "Premium thinset mortar",
+    "unit": "bag",
+    "cost": 38,
+    "notes": ""
+  },
+  {
+    "category": "Materials",
+    "key": "mat_grout",
+    "item": "Grout",
+    "unit": "bag",
+    "cost": 48,
+    "notes": ""
+  },
+  {
+    "category": "Materials",
+    "key": "mat_wall_tile",
+    "item": "Wall tile allowance",
+    "unit": "sq ft",
+    "cost": 6.5,
+    "notes": ""
+  },
+  {
+    "category": "Materials",
+    "key": "mat_floor_tile",
+    "item": "Bathroom floor tile allowance",
+    "unit": "sq ft",
+    "cost": 6.5,
+    "notes": ""
+  },
+  {
+    "category": "Materials",
+    "key": "mat_mosaic",
+    "item": "Mosaic tile allowance",
+    "unit": "sq ft",
+    "cost": 14,
+    "notes": ""
+  },
+  {
+    "category": "Materials",
+    "key": "mat_lvp",
+    "item": "LVP allowance",
+    "unit": "sq ft",
+    "cost": 4.5,
+    "notes": ""
+  },
+  {
+    "category": "Materials",
+    "key": "mat_fiberglass_pan",
+    "item": "Fiberglass shower pan",
+    "unit": "each",
+    "cost": 550,
+    "notes": ""
+  },
+  {
+    "category": "Materials",
+    "key": "mat_heat",
+    "item": "Radiant floor heat system",
+    "unit": "sq ft",
+    "cost": 14,
+    "notes": ""
+  },
+  {
+    "category": "Materials",
+    "key": "mat_fan_duct",
+    "item": "Insulated bath fan duct",
+    "unit": "kit",
+    "cost": 95,
+    "notes": ""
+  },
+  {
+    "category": "Materials",
+    "key": "mat_roof_cap",
+    "item": "Roof vent cap / flashing",
+    "unit": "each",
+    "cost": 85,
+    "notes": ""
+  },
+  {
+    "category": "Materials",
+    "key": "mat_pocket_door",
+    "item": "Pocket door frame / hardware",
+    "unit": "kit",
+    "cost": 425,
+    "notes": ""
+  },
+  {
+    "category": "Materials",
+    "key": "mat_accessory",
+    "item": "Bathroom accessory allowance",
+    "unit": "each",
+    "cost": 45,
+    "notes": ""
+  },
+  {
+    "category": "Materials",
+    "key": "mat_misc",
+    "item": "Fasteners, sealants, protection and misc.",
+    "unit": "allowance",
+    "cost": 650,
+    "notes": ""
+  }
+]

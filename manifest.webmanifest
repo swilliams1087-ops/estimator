@@ -1,0 +1,25 @@
+{
+  "name": "LedgeStone Estimator",
+  "short_name": "LedgeStone",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f2f4f6",
+  "theme_color": "#b71921",
+  "id": "./",
+  "description": "Mobile-first bathroom remodeling estimator for LedgeStone Solutions.",
+  "scope": "./",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

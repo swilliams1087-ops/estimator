@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#b71921">
+  <meta name="application-name" content="LedgeStone Estimator">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <title>LedgeStone Estimator</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="brand-wrap">
+    <img src="assets/Logo.png" class="logo" alt="LedgeStone Solutions">
+    <div>
+      <div class="brand-kicker">LEDGESTONE SOLUTIONS</div>
+      <div class="brand-title">Estimator</div>
+    </div>
+  </div>
+  <div id="pageRef" class="page-ref">MAIN-01</div>
+</header>
+
+<main id="app">
+  <section id="main" class="page active" data-ref="MAIN-01">
+    <div class="panel hero">
+      <h1>Bathroom Estimator</h1>
+      <p>Create, price, and turn a bathroom estimate into a client proposal.</p>
+      <div class="stack">
+        <button class="primary" data-action="new-project">New Job</button>
+        <button data-action="saved">Saved Estimates</button>
+        <button data-action="recent">Recently Viewed</button>
+        <button data-nav="pricebook">Price Book</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="project" class="page" data-ref="BATH-01">
+    <div class="page-top"><button class="back" data-nav="main">←</button><h2>Project Information</h2></div>
+    <div class="panel form-grid">
+      <label>Project address<input data-bind="customer.address" placeholder="Street, town, state, ZIP"></label>
+      <label>Homeowner<input data-bind="customer.name" placeholder="Customer name"></label>
+      <label>Phone<input data-bind="customer.phone" type="tel"></label>
+      <label>Email<input data-bind="customer.email" type="email"></label>
+      <label>Estimate date<input data-bind="meta.estimateDate" type="date"></label>
+      <label>Project name<input data-bind="meta.projectName" placeholder="Optional internal name"></label>
+      <button class="primary full" data-nav="dashboard">Open Project</button>
+    </div>
+  </section>
+
+  <section id="dashboard" class="page" data-ref="BATH-02">
+    <div class="page-top"><button class="back" data-nav="project">←</button><div><h2 id="dashboardTitle">Bathroom Estimate</h2><div id="dashboardMeta" class="muted"></div></div></div>
+    <div id="dashboardGrid" class="dashboard-grid"></div>
+    <div class="toolbar">
+      <button data-action="save-project">Save Estimate</button>
+      <button data-action="export-project">Export Project Backup</button>
+      <label class="button">Import Project Backup<input id="projectImport" type="file" accept=".json,application/json" hidden></label>
+    </div>
+  </section>
+
+  <section id="scope" class="page step" data-ref="BATH-SCOPE-01">
+    <h2>Scope & Room Dimensions</h2>
+    <div class="two-col">
+      <label class="choice"><input data-bind="scope.type" type="radio" value="Full remodel">Full remodel</label>
+      <label class="choice"><input data-bind="scope.type" type="radio" value="Partial remodel">Partial remodel</label>
+    </div>
+    <div class="panel form-grid">
+      <label>Room length (ft)<input data-bind="scope.roomLength" type="number" step="0.1"></label>
+      <label>Room width (ft)<input data-bind="scope.roomWidth" type="number" step="0.1"></label>
+      <label>Ceiling height (ft)<input data-bind="scope.ceilingHeight" type="number" step="0.1"></label>
+      <div class="metric full"><span>Floor area</span><strong id="floorArea">0 sq ft</strong></div>
+    </div>
+  </section>
+
+  <section id="demo" class="page step" data-ref="BATH-DEMO-01">
+    <h2>Demolition</h2>
+    <div id="demoChoices" class="choice-grid"></div>
+  </section>
+
+  <section id="framing" class="page step" data-ref="BATH-FRAME-01">
+    <h2>Framing</h2>
+    <div id="framingChoices" class="choice-grid"></div>
+  </section>
+
+  <section id="plumbing" class="page step" data-ref="BATH-PLUMB-01">
+    <h2>Plumbing</h2>
+    <h3>Water supply</h3><div id="plumbingSupply" class="choice-grid"></div>
+    <h3>Move drain</h3><div id="plumbingDrain" class="choice-grid"></div>
+  </section>
+
+  <section id="electrical" class="page step" data-ref="BATH-ELEC-01">
+    <h2>Electrical</h2>
+    <div id="electricalChoices" class="choice-grid"></div>
+  </section>
+
+  <section id="hvac" class="page step" data-ref="BATH-HVAC-01">
+    <h2>HVAC / Ventilation</h2>
+    <div id="hvacChoices" class="choice-grid"></div>
+  </section>
+
+  <section id="wet" class="page step" data-ref="BATH-WET-01">
+    <h2>Wet Area</h2>
+    <div id="wetChoices" class="choice-grid"></div>
+  </section>
+
+  <section id="shower" class="page step" data-ref="BATH-SHWR-01">
+    <h2>Shower</h2>
+    <h3>Shower size</h3><div id="showerSizeChoices" class="choice-grid"></div>
+    <div id="customShowerSize" class="panel form-grid hidden">
+      <label>Custom width (in)<input data-bind="shower.customWidth" type="number"></label>
+      <label>Custom length (in)<input data-bind="shower.customLength" type="number"></label>
+    </div>
+    <h3>Shower base</h3><div id="showerBaseChoices" class="choice-grid"></div>
+    <h3>Drain</h3><div id="drainChoices" class="choice-grid"></div>
+    <h3>Waterproofing</h3><div id="waterproofChoices" class="choice-grid"></div>
+    <div class="section-head"><h3>Niches</h3><button data-action="add-niche">+ Add Niche</button></div>
+    <div id="nicheList"></div>
+    <div class="section-head"><h3>Shelves</h3><button data-action="add-shelf">+ Add Shelf</button></div>
+    <div id="shelfList"></div>
+    <h3>Benches</h3><div id="benchChoices" class="choice-grid"></div>
+    <h3>Shower fixtures</h3><div id="fixtureChoices" class="choice-grid"></div>
+    <h3>Glass</h3><div id="glassChoices" class="choice-grid"></div>
+  </section>
+
+  <section id="tile" class="page step" data-ref="BATH-TILE-01">
+    <h2>Tile</h2>
+    <h3>Wall tile size</h3><div id="wallTileChoices" class="choice-grid"></div>
+    <h3>Pattern</h3><div id="patternChoices" class="choice-grid"></div>
+    <div class="panel form-grid">
+      <label>Wall tile manufacturer / collection<input data-bind="tile.wallSelection"></label>
+      <label>Wall tile color<input data-bind="tile.wallColor"></label>
+      <label>Grout color<input data-bind="tile.groutColor"></label>
+      <label>Tile trim finish / color<input data-bind="tile.trimFinish"></label>
+    </div>
+    <h3>Niche finish</h3><div id="nicheFinishChoices" class="choice-grid"></div>
+    <h3>Accent</h3><div id="accentChoices" class="choice-grid"></div>
+    <div class="panel form-grid">
+      <label>Accent tile selection<input data-bind="tile.accentSelection"></label>
+      <label>Accent height from floor (in)<input data-bind="tile.accentHeight" type="number"></label>
+      <label>Accent band height (in)<input data-bind="tile.accentBandHeight" type="number"></label>
+    </div>
+  </section>
+
+  <section id="flooring" class="page step" data-ref="BATH-FLOOR-01">
+    <h2>Bathroom Flooring</h2>
+    <h3>New flooring</h3><div id="floorTypeChoices" class="choice-grid"></div>
+    <div class="panel form-grid">
+      <label>Manufacturer / collection<input data-bind="flooring.selection"></label>
+      <label>Color<input data-bind="flooring.color"></label>
+      <label>Tile/LVP size<input data-bind="flooring.size"></label>
+      <label>Grout color (tile only)<input data-bind="flooring.groutColor"></label>
+    </div>
+    <h3>Subfloor</h3><div id="subfloorChoices" class="choice-grid"></div>
+    <div id="subfloorRepairBox" class="panel form-grid hidden">
+      <label>Known repair area (sq ft)<input data-bind="flooring.repairArea" type="number"></label>
+      <label class="full">Repair notes<textarea data-bind="flooring.repairNotes"></textarea></label>
+    </div>
+    <h3>Floor options</h3><div id="floorOptionChoices" class="choice-grid"></div>
+  </section>
+
+  <section id="toilet" class="page step" data-ref="BATH-TOIL-01">
+    <h2>Toilet / Bidet</h2>
+    <div id="toiletTypeChoices" class="choice-grid"></div>
+    <h3>Basement / Upflush</h3><div id="upflushChoices" class="choice-grid"></div>
+  </section>
+
+  <section id="accessories" class="page step" data-ref="BATH-ACC-01">
+    <h2>Accessories & Finish</h2>
+    <h3>Fixture finish</h3><div id="finishChoices" class="choice-grid"></div>
+    <label class="panel">Custom finish<input data-bind="accessories.customFinish"></label>
+    <h3>Accessories</h3><div id="accessoryChoices" class="choice-grid"></div>
+    <div class="panel form-grid">
+      <label class="full">Customer-supplied fixtures and materials
+        <textarea data-bind="proposal.customerSupplied" placeholder="Example: vanity, toilet, shower glass, plumbing fixtures, light fixture, bathroom fan"></textarea>
+      </label>
+    </div>
+  </section>
+
+  <section id="photos" class="page step" data-ref="BATH-PHOTO-01">
+    <h2>Project Photo Album</h2>
+    <div class="photo-actions">
+      <label class="button primary">+ Site Photo<input id="sitePhotoInput" type="file" accept="image/*" capture="environment" multiple hidden></label>
+      <label class="button primary">+ Concept / Pinterest<input id="conceptPhotoInput" type="file" accept="image/*" multiple hidden></label>
+      <label class="button primary">+ Product / Selection<input id="productPhotoInput" type="file" accept="image/*" multiple hidden></label>
+    </div>
+    <h3>Existing Conditions</h3><div id="sitePhotos" class="photo-grid"></div>
+    <h3>Customer Concepts</h3><div id="conceptPhotos" class="photo-grid"></div>
+    <h3>Products & Selections</h3><div id="productPhotos" class="photo-grid"></div>
+  </section>
+
+  <section id="materials" class="page step" data-ref="BATH-MAT-01">
+    <h2>Materials List</h2>
+    <div class="toolbar">
+      <button class="primary" data-action="regenerate-materials">Regenerate</button>
+      <button data-action="export-materials">Export CSV</button>
+    </div>
+    <div class="metrics">
+      <div class="metric"><span>Items</span><strong id="materialCount">0</strong></div>
+      <div class="metric"><span>Estimated cost</span><strong id="materialCost">$0</strong></div>
+      <div class="metric"><span>Price book date</span><strong id="materialBookDate">—</strong></div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Category</th><th>Item</th><th>Qty</th><th>Unit</th><th>Unit cost</th><th>Extended</th></tr></thead><tbody id="materialsTable"></tbody></table></div>
+  </section>
+
+  <section id="pricing" class="page step" data-ref="BATH-PRICE-01">
+    <h2>Pricing</h2>
+    <div id="pricingGroups"></div>
+    <div class="panel form-grid">
+      <label>Contingency %<input data-bind="pricing.contingencyPct" type="number"></label>
+      <label>Overhead & profit %<input data-bind="pricing.markupPct" type="number"></label>
+      <div class="metric"><span>Direct cost</span><strong id="directCost">$0</strong></div>
+      <div class="metric"><span>Suggested price</span><strong id="sellPrice">$0</strong></div>
+    </div>
+  </section>
+
+  <section id="review" class="page step" data-ref="BATH-REVIEW-01">
+    <h2>Final Review</h2>
+    <div id="reviewWarnings"></div>
+    <div id="reviewSummary"></div>
+    <div class="toolbar">
+      <button class="primary" data-action="save-project">Save Estimate</button>
+      <button data-nav="proposal">Generate Proposal</button>
+    </div>
+  </section>
+
+  <section id="proposal" class="page" data-ref="BATH-PROP-01">
+    <div class="page-top"><button class="back" data-nav="review">←</button><h2>Client Proposal</h2></div>
+    <div class="toolbar no-print">
+      <button class="primary" data-action="refresh-proposal">Refresh From Estimate</button>
+      <button data-action="print">Print / Save PDF</button>
+      <button data-action="save-project">Save</button>
+    </div>
+    <article class="proposal">
+      <div class="proposal-head">
+        <img src="assets/Logo.png" alt="LedgeStone Solutions">
+        <div><h1>Bathroom Remodeling Proposal</h1><div id="proposalNumber"></div><div id="proposalDate"></div></div>
+      </div>
+      <div class="proposal-grid">
+        <div><strong>Prepared for</strong><div id="proposalClient"></div></div>
+        <div><strong>Prepared by</strong><div>LedgeStone Solutions</div></div>
+      </div>
+      <h3>Project Overview</h3><textarea data-proposal="overview"></textarea>
+      <h3>Included Scope of Work</h3><textarea data-proposal="scope"></textarea>
+      <h3>Customer-Supplied Items</h3><textarea data-proposal="customerSupplied"></textarea>
+      <h3>Exclusions and Assumptions</h3><textarea data-proposal="exclusions"></textarea>
+      <h3>Payment Schedule</h3><textarea data-proposal="payments"></textarea>
+      <h3>Proposal Validity & Schedule Notes</h3><textarea data-proposal="terms"></textarea>
+      <div class="proposal-total">Project Price: <span id="proposalTotal">$0</span></div>
+      <div class="signatures"><div>Homeowner signature / Date</div><div>LedgeStone Solutions / Date</div></div>
+    </article>
+  </section>
+
+  <section id="saved" class="page" data-ref="SAVED-01">
+    <div class="page-top"><button class="back" data-nav="main">←</button><h2>Saved Estimates</h2></div>
+    <div id="savedList" class="stack"></div>
+  </section>
+
+  <section id="pricebook" class="page" data-ref="SETTINGS-PRICE-01">
+    <div class="page-top"><button class="back" data-nav="main">←</button><div><h2>Price Book</h2><div class="muted">Last updated: <span id="priceBookDate"></span></div></div></div>
+    <div class="toolbar">
+      <button class="primary" data-action="save-pricebook">Save</button>
+      <button data-action="add-pricebook">+ Add Item</button>
+      <button data-action="export-pricebook">Export Backup</button>
+      <label class="button">Import Backup<input id="priceBookImport" type="file" accept=".json" hidden></label>
+      <button data-action="reset-pricebook">Reset Defaults</button>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Category</th><th>Key</th><th>Item</th><th>Unit</th><th>Cost</th><th>Notes</th><th></th></tr></thead><tbody id="priceBookTable"></tbody></table></div>
+  </section>
+</main>
+
+<nav id="stepNav" class="step-nav hidden">
+  <button data-action="prev">← Previous</button>
+  <button data-nav="dashboard">Menu</button>
+  <button class="primary" data-action="next">Next →</button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
